@@ -26,6 +26,13 @@ public static class StormLib
         uint flags,
         out IntPtr handle);
 
+    [DllImport(DllName, EntryPoint = "SFileOpenPatchArchive", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern bool SFileOpenPatchArchive(
+        IntPtr archive,
+        string patchPath,
+        [MarshalAs(UnmanagedType.LPStr)] string patchPrefix,
+        uint flags);
+
     /// <summary>Closes an MPQ archive handle.</summary>
     [DllImport(DllName, EntryPoint = "SFileCloseArchive", CallingConvention = CallingConvention.StdCall, SetLastError = true)]
     public static extern bool SFileCloseArchive(IntPtr archive);

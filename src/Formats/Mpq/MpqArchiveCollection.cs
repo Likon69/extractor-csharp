@@ -40,7 +40,19 @@ public sealed class MpqArchiveCollection : IArchiveReader
         var dataDir   = Path.Combine(_wowDirectory, "Data");
         var localeDir = Path.Combine(dataDir, locale); // e.g. Data/enUS
 
+        // SkyFire 5.4.8 mounts model/misc/expansion archives and every
+        // wow-update archive as StormLib patches on world.MPQ. MoP patches
+        // can contain delta files, so independent first-match lookups are not
+        // equivalent and must not be used for this client layout.
+        if (TryOpenMopPatchChain(dataDir, localeDir, locale, loggerFactory))
+            return;
+
         var paths = new List<string>();
+
+        // MoP 5.4.8 uses incremental wow-update archives. They must be opened
+        // before every base archive because archive lookup is first-match wins.
+        AddUpdateArchives(paths, localeDir, $"wow-update-{locale}-*.MPQ");
+        AddUpdateArchives(paths, dataDir, "wow-update-base-*.MPQ");
 
         // WotLK 3.3.5a layout: patches first (highest priority), then base, then locale
         // Locale patches
@@ -99,6 +111,52 @@ public sealed class MpqArchiveCollection : IArchiveReader
                 $"Check StormLib.dll is in the executable directory.");
     }
 
+    private bool TryOpenMopPatchChain(string dataDir, string localeDir, string locale, ILoggerFactory loggerFactory)
+    {
+        string worldPath = Path.Combine(dataDir, "world.MPQ");
+        string localePath = Path.Combine(localeDir, $"locale-{locale}.MPQ");
+        if (!File.Exists(worldPath) || !File.Exists(localePath)
+            || !Directory.EnumerateFiles(dataDir, "wow-update-base-*.MPQ").Any())
+            return false;
+
+        var archiveLogger = loggerFactory.CreateLogger<MpqArchive>();
+        try
+        {
+            var world = new MpqArchive(worldPath, archiveLogger);
+            foreach (string name in new[] { "model.MPQ", "misc.MPQ", "expansion1.MPQ", "expansion2.MPQ", "expansion3.MPQ", "expansion4.MPQ" })
+                AttachIfPresent(world, Path.Combine(dataDir, name));
+            foreach (string patch in GetUpdateArchives(dataDir, "wow-update-base-*.MPQ"))
+                AttachIfPresent(world, patch);
+            _archives.Add(world);
+
+            var localeArchive = new MpqArchive(localePath, archiveLogger);
+            foreach (string patch in GetUpdateArchives(localeDir, $"wow-update-{locale}-*.MPQ"))
+                AttachIfPresent(localeArchive, patch);
+            _archives.Insert(0, localeArchive);
+
+            _logger.LogInformation("Mounted MoP patch chains: {World} + {Locale}", world.ArchiveName, localeArchive.ArchiveName);
+            return true;
+        }
+        catch
+        {
+            foreach (var archive in _archives) archive.Dispose();
+            _archives.Clear();
+            throw;
+        }
+    }
+
+    private void AttachIfPresent(MpqArchive archive, string patchPath)
+    {
+        if (!File.Exists(patchPath)) return;
+        if (!archive.TryAttachPatch(patchPath))
+            _logger.LogWarning("Could not attach MPQ patch {Patch} (Win32={Error})", patchPath, StormLib.GetLastErrorCode());
+    }
+
+    private static IEnumerable<string> GetUpdateArchives(string baseDir, string pattern)
+        => Directory.EnumerateFiles(baseDir, pattern, SearchOption.TopDirectoryOnly)
+            .OrderBy(GetUpdateBuild)
+            .ThenBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
+
     private static void AddIfExists(List<string> list, string baseDir, string relative)
     {
         string fullPath = Path.Combine(baseDir, relative);
@@ -117,6 +175,29 @@ public sealed class MpqArchiveCollection : IArchiveReader
             if (!list.Contains(fullPath, StringComparer.OrdinalIgnoreCase))
                 list.Add(fullPath);
         }
+    }
+
+    private static void AddUpdateArchives(List<string> list, string baseDir, string pattern)
+    {
+        if (!Directory.Exists(baseDir))
+            return;
+
+        foreach (var fullPath in Directory.EnumerateFiles(baseDir, pattern, SearchOption.TopDirectoryOnly)
+            .OrderByDescending(GetUpdateBuild)
+            .ThenByDescending(Path.GetFileName, StringComparer.OrdinalIgnoreCase))
+        {
+            if (!list.Contains(fullPath, StringComparer.OrdinalIgnoreCase))
+                list.Add(fullPath);
+        }
+    }
+
+    private static int GetUpdateBuild(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        int separator = name.LastIndexOf('-');
+        return separator >= 0 && int.TryParse(name.AsSpan(separator + 1), out int build)
+            ? build
+            : -1;
     }
 
     /// <inheritdoc />

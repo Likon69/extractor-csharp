@@ -43,6 +43,12 @@ public sealed class MpqArchive : IArchiveReader
         ArchiveName = Path.GetFileName(path);
     }
 
+    public bool TryAttachPatch(string patchPath, string patchPrefix = "")
+    {
+        ThrowIfDisposed();
+        return StormLib.SFileOpenPatchArchive(_handle, patchPath, patchPrefix, 0);
+    }
+
     public bool FileExists(string path)
     {
         ThrowIfDisposed();
