@@ -100,7 +100,9 @@ public sealed class RoadExtractorService
             return (true, 0, 256);
         }
 
-        string adtPath = $"World\\Maps\\{mapName}\\{mapName}_{tileX}_{tileY}.adt";
+        // Cataclysm/MoP keeps texture layers (MTEX/MCLY/MCAL) in _tex0.
+        // The root ADT has terrain only and cannot produce a road mask.
+        string adtPath = $"World\\Maps\\{mapName}\\{mapName}_{tileX}_{tileY}_tex0.adt";
 
         if (!_archive.TryReadFile(adtPath, out var fileData))
         {
@@ -161,23 +163,13 @@ public sealed class RoadExtractorService
             if (size > remaining)
                 break;
 
-            if (magic == 0x4D544558) // 'MTEX' -> M(0x4D), T(0x54), E(0x45), X(0x58) -> Little-endian uint32: 0x5845544D.
-            {
-                // Wait! In C++, `magic == 0x4D544558`.
-                // In C++, magic is *(uint32*). On x86, it reads the bytes as little-endian.
-                // Memory: 'M' (0x4D), 'T' (0x54), 'E' (0x45), 'X' (0x58).
-                // *(uint32*) = 0x5845544D. So `magic == 0x4D544558` in C++ means memory has 0x58, 0x45, 0x54, 0x4D which is "XETM".
-                // Let's use the exact same comparison as C++. BitConverter.ToUInt32 will give the exact same result as *(uint32*).
-            }
-
-            // Actually, let's just check the exact same integer as the C++ code to be byte-for-byte compatible.
-            if (magic == 0x4D544558)
+            if (magic == MagicBytes.Mtex)
             {
                 mtexOffset = (int)(pos + 8);
                 mtexSize = size;
             }
 
-            if (magic == 0x4D434E4B) // 'MCNK' magic check in C++
+            if (magic == MagicBytes.Mcnk)
             {
                 mcnkOffsets.Add(pos);
             }
@@ -233,7 +225,7 @@ public sealed class RoadExtractorService
             uint mclyMagic = BitConverter.ToUInt32(data.Slice((int)mclyOff, 4));
             uint mclySize = BitConverter.ToUInt32(data.Slice((int)mclyOff + 4, 4));
 
-            if (mclyMagic != 0x4D434C59) // 'MCLY' magic check in C++
+            if (mclyMagic != MagicBytes.Mcly)
                 continue;
 
             int numLayers = (int)(mclySize / 16); // MCLYEntry size is 16
