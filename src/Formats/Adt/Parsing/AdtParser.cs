@@ -35,7 +35,12 @@ public sealed class AdtParser
         AdtParseResult result;
         try
         {
-            result = await Task.Run(() => ParseInternal(path, mapId, tileX, tileY, data, ct), ct);
+            bool isMopObjectFile = path.EndsWith("_obj0.adt", StringComparison.OrdinalIgnoreCase);
+            result = await Task.Run(
+                () => isMopObjectFile
+                    ? ParseObjectFileInternal(path, mapId, tileX, tileY, data)
+                    : ParseInternal(path, mapId, tileX, tileY, data, ct),
+                ct);
         }
         catch (Exception ex)
         {
@@ -47,6 +52,63 @@ public sealed class AdtParser
             _cache[path] = result.Tile;
 
         return result;
+    }
+
+    private AdtParseResult ParseObjectFileInternal(string path, uint mapId, int tileX, int tileY, ReadOnlyMemory<byte> data)
+    {
+        var warnings = new List<string>();
+        var reader = new SpanReader(data);
+        uint mmdxOffset = 0, mwmoOffset = 0, mddfOffset = 0, modfOffset = 0;
+
+        while (reader.Remaining >= 8)
+        {
+            int chunkOffset = reader.Position;
+            uint magic = ReverseChunkMagic(reader.ReadUInt32());
+            uint size = reader.ReadUInt32();
+            if (size > reader.Remaining)
+                return AdtParseResult.Failed(new List<string> { $"Invalid object ADT chunk in {path}" });
+
+            switch (magic)
+            {
+                case MagicBytes.Mmdx: mmdxOffset = (uint)chunkOffset; break;
+                case MagicBytes.Mwmo: mwmoOffset = (uint)chunkOffset; break;
+                case MagicBytes.Mddf: mddfOffset = (uint)chunkOffset; break;
+                case MagicBytes.Modf: modfOffset = (uint)chunkOffset; break;
+            }
+            reader.Skip((int)size);
+        }
+
+        if (mmdxOffset == 0 && mwmoOffset == 0 && mddfOffset == 0 && modfOffset == 0)
+            return AdtParseResult.Failed(new List<string> { $"No object chunks in {path}" });
+
+        string[] models = ParseNameBlock(reader, mmdxOffset);
+        string[] wmos = ParseNameBlock(reader, mwmoOffset);
+        var mddf = ParseMddf(reader, mddfOffset);
+        var modf = ParseModf(reader, modfOffset);
+        var tile = new AdtFile(
+            mapId, tileX, tileY, path, default, Array.Empty<AdtMcin>(), null,
+            Array.Empty<string>(), wmos, models, mddf, modf,
+            new float[256 * AdtMcvt.TotalVertices], new ushort[256], new LiquidData[256], new LiquidData[256],
+            new uint[256], new ushort[256], new float[256], new bool[256], new bool[256]);
+        return new AdtParseResult(tile, warnings);
+    }
+
+    private static string[] ParseNameBlock(SpanReader reader, uint offset)
+    {
+        if (offset == 0)
+            return Array.Empty<string>();
+
+        reader.Seek((int)offset + 4);
+        uint size = reader.ReadUInt32();
+        int end = reader.Position + checked((int)size);
+        var names = new List<string>();
+        while (reader.Position < end)
+        {
+            string name = reader.ReadCString(Math.Min(260, end - reader.Position));
+            if (!string.IsNullOrEmpty(name))
+                names.Add(name);
+        }
+        return names.ToArray();
     }
 
     private AdtParseResult ParseInternal(string path, uint mapId, int tileX, int tileY, ReadOnlyMemory<byte> data, CancellationToken ct)
@@ -171,12 +233,6 @@ public sealed class AdtParser
             Unused3 = reader.ReadUInt32()
         };
 
-        if (header.McinOffset == 0 || header.MtexOffset == 0)
-        {
-            warnings.Add("Invalid MHDR: missing required chunk offsets");
-            return AdtParseResult.Failed(warnings);
-        }
-
         // MHDR offsets are relative to &flags (= mhdrOffset), not file start.
         // C++ confirms: getMCIN() returns (uint8*)&flags + offsMCIN.
         string[] textures = header.MtexOffset > 0 ? ParseTextures(reader, mhdrOffset + header.MtexOffset) : Array.Empty<string>();
@@ -186,7 +242,13 @@ public sealed class AdtParser
 
         AdtMfbo? mfbo = header.MfboOffset > 0 ? ParseMfbo(reader, mhdrOffset + header.MfboOffset) : null;
 
-        AdtMcin[] mcinEntries = header.McinOffset > 0 ? ParseMcin(reader, mhdrOffset + header.McinOffset) : Array.Empty<AdtMcin>();
+        // MoP root ADTs do not carry the WotLK MCIN table. SkyFire accesses
+        // their top-level MCNK chunks directly, so build the same index here.
+        AdtMcin[] mcinEntries = header.McinOffset > 0
+            ? ParseMcin(reader, mhdrOffset + header.McinOffset)
+            : ScanMcnkEntries(data.Span);
+        if (mcinEntries.Length != 256)
+            return AdtParseResult.Failed(new List<string> { $"Could not index 256 terrain chunks in {path}" });
 
         AdtMh2o? waterData = header.Mh2oOffset > 0 ? ParseMh2o(reader, mhdrOffset + header.Mh2oOffset) : null;
 
@@ -428,6 +490,34 @@ public sealed class AdtParser
         return entries;
     }
 
+    private static AdtMcin[] ScanMcnkEntries(ReadOnlySpan<byte> data)
+    {
+        var entries = new AdtMcin[256];
+        int found = 0;
+        int position = 0;
+        while (position + 8 <= data.Length)
+        {
+            uint magic = ReverseChunkMagic(BitConverter.ToUInt32(data.Slice(position, 4)));
+            uint size = BitConverter.ToUInt32(data.Slice(position + 4, 4));
+            if (size > data.Length - position - 8)
+                break;
+
+            if (magic == MagicBytes.Mcnk && size >= AdtMcnk.HeaderSize)
+            {
+                int x = (int)BitConverter.ToUInt32(data.Slice(position + 12, 4));
+                int y = (int)BitConverter.ToUInt32(data.Slice(position + 16, 4));
+                if ((uint)x < 16 && (uint)y < 16)
+                {
+                    int index = y * 16 + x;
+                    if (entries[index].Offset == 0) found++;
+                    entries[index] = new AdtMcin { Offset = (uint)position, Size = size + 8 };
+                }
+            }
+            position += checked((int)size + 8);
+        }
+        return found == 256 ? entries : Array.Empty<AdtMcin>();
+    }
+
     private string[] ParseTextures(SpanReader reader, uint offset)
     {
         if (offset == 0)
@@ -619,17 +709,17 @@ public sealed class AdtParser
             Unused2        = reader.ReadUInt32(), // 0x7C
         };
 
-        // Faithful port of MaNGOS C++ System.cpp::ConvertADT: V9 and V8 are
-        // first initialized to cell->ypos (= chunk base altitude), then the
-        // += MCVT loop is applied when the MCVT chunk is present. The C#
-        // previously left the array at all-zeros when OfsHeight was 0, which
-        // collapsed WMO-only / dummy MCNK tiles to sea level and produced
-        // byte-for-byte divergence from the C++ reference.
+        // Since MoP 5.3 the two fields at 0x14/0x18 are the HighResHoles
+        // union, not offsMCVT/offsMCNR. Locate the MCVT sub-chunk instead.
+        // This matches SkyFire 5.4.8 map_extractor (adt.h + System.cpp),
+        // which obtains MCVT through GetSubChunk("MCVT") rather than MCNK's
+        // legacy offset field.
         float[] heights = new float[AdtMcvt.TotalVertices];
-        if (header.OfsHeight > 0)
+        bool hasMcvt = TryFindMcnkSubChunk(ref reader, startOffset, chunkSize,
+            MagicBytes.Mcvt, out int mcvtDataOffset, out uint mcvtSize);
+        if (hasMcvt && mcvtSize >= AdtMcvt.TotalVertices * sizeof(float))
         {
-            reader.Seek(startOffset + (int)header.OfsHeight);
-            reader.Skip(8); // skip MCVT magic + size
+            reader.Seek(mcvtDataOffset);
 
             for (int i = 0; i < AdtMcvt.TotalVertices; i++)
                 heights[i] = header.Ypos + reader.ReadFloat(); // Ypos = world Y = height base
@@ -639,7 +729,43 @@ public sealed class AdtParser
             Array.Fill(heights, header.Ypos);
         }
 
-        return (heights, (ushort)header.AreaId, waterData ?? ParseMclq(reader, startOffset, in header) ?? LiquidData.Empty, (ushort)(header.Holes & 0xFFFFu), ParseMclq(reader, startOffset, in header) ?? LiquidData.Empty, header.Ypos, header.OfsHeight > 0);
+        var mclq = ParseMclq(reader, startOffset, in header) ?? LiquidData.Empty;
+        return (heights, (ushort)header.AreaId, waterData ?? mclq, (ushort)(header.Holes & 0xFFFFu), mclq, header.Ypos, hasMcvt);
+    }
+
+    private static bool TryFindMcnkSubChunk(
+        ref SpanReader reader, int mcnkStart, int mcnkSize, uint expectedMagic,
+        out int dataOffset, out uint dataSize)
+    {
+        dataOffset = 0;
+        dataSize = 0;
+
+        // mcnkSize is the complete MCNK chunk size for scanned MoP roots
+        // (payload + its 8-byte chunk header). Accept a smaller MCIN value too
+        // by bounding against the reader's remaining source buffer.
+        int fileEnd = reader.Position + reader.Remaining;
+        int chunkEnd = Math.Min(fileEnd, mcnkStart + Math.Max(mcnkSize, 8 + AdtMcnk.HeaderSize));
+        int position = mcnkStart + 8 + AdtMcnk.HeaderSize;
+
+        while (position + 8 <= chunkEnd)
+        {
+            reader.Seek(position);
+            uint magic = ReverseChunkMagic(reader.ReadUInt32());
+            uint size = reader.ReadUInt32();
+            if (size > chunkEnd - position - 8)
+                return false;
+
+            if (magic == expectedMagic)
+            {
+                dataOffset = position + 8;
+                dataSize = size;
+                return true;
+            }
+
+            position += checked((int)size + 8);
+        }
+
+        return false;
     }
 
     /// <summary>
