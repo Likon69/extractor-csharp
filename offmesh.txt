@@ -238,6 +238,10 @@
 34 32,31 (59.30 -20.27 0.56) (93.47 -25.61 3.03) 5.0 1 1
 34 32,31 (93.47 -25.61 3.03) (59.30 -20.27 0.56) 5.0 1 1
 
+# Map 36 - Deadmines: extracted from the Honorbuddy mesh E:\Meshes\Mesh\DeadminesInstance\Meshes\DeadminesInstance_33_32.msh
+36 33,32 (-57.5879 -795.1094 33.3267) (-56.1066 -784.5573 18.0525) 0.4 1 0
+36 33,32 (-57.0105 -790.6969 22.4646) (-56.1066 -784.5573 18.0525) 0.4 1 0
+
 # Map 48 - Blackfathom Deeps: extracted from the Honorbuddy mesh D:\Meshes\Mesh\Blackfathom\Meshes\Blackfathom.msh
 48 31,32 (-346.5058 321.2007 -60.9514) (-345.6009 323.1793 -55.9713) 1.0 1 1
 48 32,33 (-797.6214 -99.8337 -33.1982) (-799.7701 -104.4056 -37.9308) 1.0 1 1
@@ -550,3 +554,434 @@
 1 30,24 (4249.4639 749.4848 -23.1312) (4253.0811 755.2655 -22.8606) 1.00 1 0
 1 30,24 (4155.2261 916.2935 -17.6767) (4148.7080 902.6125 -22.8574) 1.00 1 1
 1 30,24 (4145.8950 900.2845 -24.3857) (4142.2090 891.9578 -19.5002) 1.00 1 1
+
+# ============================================================================
+# HB-sourced links, extracted from the Honorbuddy meshes (E:\Meshes\Mesh, TADT v3).
+# Audit tool: audit_hb_tiles.py, full measurements in rapport_hb_meshes.txt.
+# HB has 413 links on the maps that exist in 3.3.5a; the 190 below are the ones
+# our file did not already cover. Every endpoint was measured against our own navmesh:
+# links whose endpoints are not on our navmesh are marked CHECK and are the ones to
+# review in game first (elevators, ledge jumps, Cataclysm-era terrain).
+# ============================================================================
+
+# Map 0 - Azeroth: 56 HB links
+# Ground, sens unique, denivele -0.4 y sur 1.5 y a l horizontale
+0 28,53 (-11208.0898 1681.2480 23.7132) (-11208.4004 1682.7610 23.3320) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele -100.5 y sur 22.0 y a l horizontale -- end: polygone a hauteur comparable a 117.7 y, polygone a la verticale a 31.2 y
+0 30,41 (-5178.3018 661.1384 388.3059) (-5176.3638 683.0677 287.7939) 0.4 1 1
+# Ground, sens unique, denivele -1.0 y sur 2.7 y a l horizontale
+0 30,48 (-8762.7354 847.3339 86.5765) (-8760.5684 848.8965 85.5755) 0.4 1 0
+# Ground, sens unique, denivele -119.0 y sur 7.9 y a l horizontale
+0 30,48 (-9018.0049 878.0148 148.6182) (-9017.4600 885.9010 29.6207) 0.4 1 0
+# Ground, sens unique, denivele +119.0 y sur 19.4 y a l horizontale
+0 30,48 (-9021.8613 891.4984 29.6207) (-9014.9404 873.3260 148.6160) 0.4 1 0
+# Ground, bidirectionnel, denivele +1.2 y sur 8.9 y a l horizontale
+0 30,50 (-10129.7695 1055.3590 36.2666) (-10122.7002 1050.0220 37.4829) 0.4 1 1
+# Ground, bidirectionnel, denivele -96.7 y sur 26.2 y a l horizontale
+0 31,29 (1596.0909 279.5522 55.2415) (1596.1960 305.7075 -41.4240) 1.0 1 1
+# Ground, bidirectionnel, denivele -96.7 y sur 26.2 y a l horizontale
+0 31,29 (1595.5110 200.8618 55.2409) (1595.2080 174.6421 -41.4231) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.4 y sur 2.7 y a l horizontale
+0 31,51 (-10278.7100 387.4933 17.6875) (-10281.2998 388.2126 16.3249) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.0 y sur 8.6 y a l horizontale
+0 31,57 (-13806.8896 377.4398 94.1014) (-13798.3203 377.7146 94.0985) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.8 y sur 8.6 y a l horizontale
+0 31,57 (-13806.8896 377.4398 94.1014) (-13812.4600 370.8893 94.9355) 0.4 1 1
+# Ground, bidirectionnel, denivele -1.8 y sur 5.2 y a l horizontale
+0 31,58 (-14251.3301 333.8185 25.8117) (-14248.5703 329.4146 23.9896) 1.0 1 1
+# Ground, bidirectionnel, denivele +1.8 y sur 4.2 y a l horizontale
+0 33,32 (-23.6215 -931.3596 55.1661) (-19.8673 -933.3112 56.9897) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.5 y sur 2.8 y a l horizontale
+0 33,41 (-4922.7500 -1009.9750 503.5191) (-4920.5112 -1011.6020 505.0515) 0.4 1 1
+# Ground, sens unique, denivele -0.4 y sur 10.7 y a l horizontale
+0 33,45 (-7175.8779 -938.3598 165.2012) (-7175.8940 -949.0963 164.7878) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele +2.8 y sur 6.2 y a l horizontale -- start: polygone a hauteur comparable a 2.7 y, polygone a la verticale a 5.9 y
+0 33,49 (-9560.9746 -711.7204 72.3252) (-9555.5547 -714.7104 75.1360) 0.4 1 1
+# Ground, sens unique, denivele -3.5 y sur 9.2 y a l horizontale
+0 34,46 (-7521.1021 -1209.2200 288.9388) (-7530.2729 -1209.9990 285.4383) 0.4 1 0
+# Ground, bidirectionnel, denivele +1.7 y sur 4.5 y a l horizontale
+0 36,28 (1679.8571 -2277.6040 60.1079) (1683.9351 -2275.8069 61.8112) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.0 y sur 7.9 y a l horizontale
+0 36,28 (1678.4500 -2356.3081 60.6630) (1672.9561 -2361.9800 61.6680) 0.4 1 1
+# Ground, bidirectionnel, denivele -1.4 y sur 3.9 y a l horizontale
+0 36,36 (-2444.2649 -2520.7510 80.7905) (-2444.7209 -2516.8479 79.3405) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -1.6 y sur 3.6 y a l horizontale -- start: polygone a hauteur comparable a 54.5 y, polygone a la verticale a 39.5 y | end: polygone a hauteur comparable a 56.6 y, polygone a la verticale a 40.3 y
+0 36,44 (-6725.0991 -2361.4160 354.7353) (-6725.8628 -2357.9460 353.1283) 1.0 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 8.0 y a l horizontale
+0 37,26 (2922.5061 -2887.5740 99.6010) (2915.5940 -2891.6370 100.8711) 0.4 1 1
+# Ground, sens unique, denivele -7.2 y sur 14.5 y a l horizontale
+0 37,32 (-304.6643 -2795.9060 103.2226) (-319.0562 -2794.5620 96.0596) 0.4 1 0
+# Ground, sens unique, denivele -2.7 y sur 6.4 y a l horizontale
+0 37,32 (-326.1368 -2791.8340 85.2626) (-332.2579 -2790.1360 82.5503) 0.4 1 0
+# Ground, sens unique, denivele -6.2 y sur 13.6 y a l horizontale
+0 37,32 (-267.8659 -2857.7720 104.3934) (-276.6099 -2868.2400 98.1746) 0.4 1 0
+# Ground, bidirectionnel, denivele +1.4 y sur 6.6 y a l horizontale
+0 37,33 (-1002.7610 -2884.7209 62.2643) (-999.2936 -2890.3359 63.6398) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.1 y sur 3.3 y a l horizontale
+0 37,42 (-5379.4888 -3003.0840 330.6359) (-5381.4121 -3005.7271 330.5406) 0.4 1 1
+# CHECK Ground, sens unique, denivele -69.9 y sur 46.4 y a l horizontale -- start: polygone a hauteur comparable a 338.6 y, polygone a la verticale a 20.6 y | end: polygone a hauteur comparable a 237.9 y, polygone a la verticale a 99.9 y
+0 37,55 (-12281.1797 -2899.7549 67.9993) (-12234.8301 -2896.9880 -1.9301) 0.4 1 0
+# CHECK Ground, sens unique, denivele -7.8 y sur 30.8 y a l horizontale -- start: polygone a hauteur comparable a 11.7 y, polygone a la verticale a 3.4 y
+0 37,55 (-12269.9600 -2920.7971 97.0459) (-12292.5098 -2941.7571 89.2399) 0.4 1 0
+# Ground, sens unique, denivele +0.0 y sur 0.0 y a l horizontale
+0 38,32 (-317.9498 -3424.1680 174.6565) (-317.9498 -3424.1680 174.6565) 0.4 1 0
+# Ground, sens unique, denivele -1.0 y sur 3.7 y a l horizontale
+0 38,32 (-317.9498 -3424.1680 174.6565) (-315.3422 -3421.5400 173.7061) 0.4 1 0
+# Ground, sens unique, denivele -0.7 y sur 4.5 y a l horizontale
+0 38,32 (-340.4510 -3430.8989 165.5251) (-337.2613 -3427.6851 164.8611) 0.4 1 0
+# Ground, sens unique, denivele -1.6 y sur 3.8 y a l horizontale
+0 38,32 (-353.2216 -3470.6460 165.1544) (-355.9410 -3467.9380 163.5808) 0.4 1 0
+# Ground, sens unique, denivele -1.5 y sur 4.4 y a l horizontale
+0 38,32 (-324.2745 -3502.6951 165.9558) (-321.1649 -3505.8000 164.4317) 0.4 1 0
+# Ground, sens unique, denivele -2.5 y sur 5.5 y a l horizontale
+0 38,32 (-308.6880 -3518.3110 164.4621) (-305.0065 -3522.4590 161.9389) 0.4 1 0
+# Ground, sens unique, denivele -1.8 y sur 4.0 y a l horizontale
+0 38,32 (-293.4528 -3535.5271 161.9360) (-290.8819 -3538.6150 160.1243) 0.4 1 0
+# Ground, sens unique, denivele +0.0 y sur 3.5 y a l horizontale
+0 39,25 (3236.7839 -4055.0310 108.4640) (3238.3059 -4058.2029 108.4746) 0.4 1 0
+# Lava, bidirectionnel, denivele -11.7 y sur 14.4 y a l horizontale
+0 39,51 (-10368.9297 -3845.5640 -43.5742) (-10382.6104 -3841.2200 -55.2654) 0.4 3 1
+# Lava, bidirectionnel, denivele -11.7 y sur 14.3 y a l horizontale
+0 39,51 (-10408.1602 -3834.5359 -43.5758) (-10394.6104 -3839.1130 -55.2613) 0.4 3 1
+# CHECK Ground, bidirectionnel, denivele -4.2 y sur 1.2 y a l horizontale -- start: polygone a hauteur comparable a 53.7 y | end: polygone a hauteur comparable a 58.0 y
+0 39,53 (-11448.1797 -3795.8821 -2.0000) (-11449.2197 -3796.3999 -6.1930) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -0.6 y sur 3.9 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 85.6 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 85.0 y
+0 40,40 (-4344.6509 -4568.5571 217.1634) (-4343.3828 -4564.8618 216.5582) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +2.2 y sur 13.3 y a l horizontale -- start: polygone a hauteur comparable a 496.2 y, polygone a la verticale a 128.9 y | end: polygone a hauteur comparable a 495.4 y, polygone a la verticale a 126.7 y
+0 40,40 (-4684.8232 -4490.5200 204.0749) (-4676.4360 -4480.2271 206.2728) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +303.6 y sur 166.0 y a l horizontale -- start: polygone a hauteur comparable a 15.4 y, polygone a la verticale a 17.7 y | end: polygone a hauteur comparable a 303.6 y, polygone a la verticale a 80.0 y
+0 40,44 (-6519.5449 -4608.1782 28.5161) (-6546.9409 -4444.4409 332.0790) 0.4 1 1
+# Ground, sens unique, denivele -1.8 y sur 5.5 y a l horizontale
+0 41,25 (3387.4480 -5003.1328 167.6314) (3383.0520 -4999.8311 165.8574) 0.4 1 0
+# CHECK Ground, sens unique, denivele -251.9 y sur 61.3 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 125.1 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 126.8 y
+0 41,36 (-2620.1399 -5008.5088 123.0944) (-2667.1399 -4969.0801 -128.8074) 0.4 1 0
+# CHECK Ground, sens unique, denivele -252.3 y sur 40.3 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 126.0 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 126.3 y
+0 41,36 (-2609.0610 -4982.7681 124.0453) (-2646.5239 -4967.9800 -128.2269) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele +1.5 y sur 3.2 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 113.6 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 115.1 y
+0 41,37 (-3163.2390 -5060.9370 111.6511) (-3165.9670 -5059.2290 113.1556) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +0.7 y sur 9.1 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 122.5 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 123.2 y
+0 41,37 (-3188.7019 -5024.3442 120.5038) (-3179.5740 -5023.7300 121.2145) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +0.5 y sur 9.8 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 80.1 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 80.6 y
+0 41,38 (-3324.1880 -5144.4390 78.1430) (-3316.8220 -5138.0229 78.6840) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.2 y sur 8.0 y a l horizontale
+0 42,29 (1492.2710 -5815.0742 131.2112) (1500.0730 -5813.2461 132.4493) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 8.2 y a l horizontale
+0 42,29 (1406.4060 -5819.0239 131.2108) (1400.7780 -5824.9780 132.5122) 0.4 1 1
+# CHECK Ground, sens unique, denivele -2.2 y sur 7.3 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 50.9 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 48.8 y
+0 42,38 (-3332.3850 -5493.8130 48.9721) (-3325.0691 -5493.2612 46.8148) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele +0.8 y sur 4.1 y a l horizontale -- start: pas de tuile chez nous | end: pas de tuile chez nous
+0 43,39 (-4032.9690 -6333.6230 37.9046) (-4033.1660 -6329.5059 38.6619) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +0.0 y sur 8.0 y a l horizontale -- start: pas de tuile chez nous | end: pas de tuile chez nous
+0 44,41 (-4900.5869 -6632.4600 10.8628) (-4906.4058 -6626.9199 10.8709) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +3.1 y sur 4.6 y a l horizontale -- start: pas de tuile chez nous | end: pas de tuile chez nous
+0 44,41 (-4928.6509 -6716.3560 5.7269) (-4932.3159 -6713.5801 8.8448) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +3.6 y sur 5.6 y a l horizontale -- start: pas de tuile chez nous | end: pas de tuile chez nous
+0 44,41 (-4942.3110 -6726.2588 5.7086) (-4944.1411 -6720.9868 9.2828) 0.4 1 1
+
+# Map 1 - Kalimdor: 47 HB links
+# CHECK Ground, sens unique, denivele -1289.3 y sur 2259.6 y a l horizontale -- end: aucun polygone a hauteur comparable, polygone a la verticale a 31.1 y
+1 27,13 (9946.9482 2627.0459 1318.4050) (8380.5596 998.5360 29.1294) 1.0 1 0
+# CHECK Ground, bidirectionnel, denivele +129.5 y sur 11.2 y a l horizontale -- start: polygone a hauteur comparable a 73.2 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 90.7 y
+1 29,28 (2030.5870 1201.2410 321.2836) (2041.8090 1201.8180 450.7814) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -129.5 y sur 12.6 y a l horizontale -- start: aucun polygone a hauteur comparable | end: polygone a hauteur comparable a 47.2 y
+1 29,28 (2053.6360 1181.8120 450.7814) (2046.5770 1171.3340 321.2845) 0.4 1 1
+# CHECK Ground, sens unique, denivele +1286.0 y sur 2232.2 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 32.2 y
+1 30,16 (8398.1895 1004.7710 30.2861) (9946.2500 2612.9700 1316.2450) 0.4 1 0
+# Ground, bidirectionnel, denivele +3.0 y sur 10.0 y a l horizontale
+1 31,18 (7285.4722 245.9544 -1.5559) (7295.2441 243.9086 1.4096) 0.4 1 1
+# Ground, sens unique, denivele -9.8 y sur 18.0 y a l horizontale
+1 31,32 (-87.4613 332.5822 102.5690) (-105.3285 335.1162 92.7987) 0.4 1 0
+# Ground, bidirectionnel, denivele +61.4 y sur 12.9 y a l horizontale
+1 31,34 (-1281.2510 195.0344 68.5521) (-1285.1230 182.7767 129.9942) 0.4 1 1
+# Ground, bidirectionnel, denivele +61.4 y sur 8.6 y a l horizontale
+1 31,34 (-1314.8521 181.9113 68.5521) (-1307.4150 177.6578 129.9942) 0.4 1 1
+# Ground, bidirectionnel, denivele +71.4 y sur 14.3 y a l horizontale
+1 32,33 (-1034.5500 -56.4969 69.2531) (-1044.1580 -45.9481 140.6944) 0.4 1 1
+# Ground, bidirectionnel, denivele +71.4 y sur 13.8 y a l horizontale
+1 32,33 (-1021.5030 -23.8523 69.2530) (-1035.2531 -24.6245 140.6944) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +3.3 y sur 13.7 y a l horizontale -- start: polygone a hauteur comparable a 64.1 y | end: polygone a hauteur comparable a 64.5 y, polygone a la verticale a 89.6 y
+1 33,20 (6070.5000 -926.9709 451.8285) (6059.3071 -934.9415 455.1733) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +10.8 y sur 14.5 y a l horizontale -- end: polygone a hauteur comparable a 13.5 y, polygone a la verticale a 3.7 y
+1 33,27 (2325.4290 -968.2891 88.1268) (2317.4570 -980.4554 98.9506) 1.0 1 1
+# CHECK Ground, bidirectionnel, denivele +1.3 y sur 6.1 y a l horizontale -- start: polygone a hauteur comparable a 7.5 y
+1 33,40 (-4283.8340 -935.5029 79.0944) (-4288.1899 -931.2233 80.3619) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +3.0 y sur 2.8 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 70.4 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 73.4 y
+1 33,50 (-9682.5635 -696.5692 68.4224) (-9683.2783 -693.8676 71.4274) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -13.0 y sur 3.8 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 100.3 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 87.3 y
+1 33,50 (-9687.0498 -775.3055 98.3581) (-9686.0088 -771.6506 85.3381) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -11.6 y sur 2.1 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 100.3 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 88.7 y
+1 33,50 (-9701.2559 -767.0068 98.3581) (-9699.5312 -768.2036 86.7809) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -24.1 y sur 7.5 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 100.3 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 76.3 y
+1 33,50 (-9682.7100 -786.0773 98.3581) (-9685.6465 -779.2104 74.2973) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -56.1 y sur 36.4 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 100.1 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 44.1 y
+1 33,50 (-9686.4043 -811.4672 98.1808) (-9681.6270 -775.3744 42.1281) 0.4 1 1
+# Ground, sens unique, denivele +64.9 y sur 56.8 y a l horizontale
+1 34,33 (-560.8333 -1407.7150 92.7738) (-617.4190 -1412.0800 157.6503) 0.4 1 0
+# Ground, sens unique, denivele -64.7 y sur 56.8 y a l horizontale
+1 34,33 (-614.8143 -1415.9620 157.5655) (-559.6240 -1402.6200 92.9017) 0.4 1 0
+# CHECK Ground, sens unique, denivele -6.7 y sur 11.9 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 6.1 y
+1 34,53 (-11449.8701 -1165.3250 4.0678) (-11449.1904 -1177.1810 -2.6423) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele +1.2 y sur 6.4 y a l horizontale -- end: polygone a hauteur comparable a 5.3 y, polygone a la verticale a 3.3 y
+1 35,22 (5183.2490 -2084.8440 1282.3199) (5179.6460 -2079.5181 1283.4890) 0.4 1 1
+# CHECK Ground, sens unique, denivele -221.7 y sur 15.0 y a l horizontale -- end: polygone a hauteur comparable a 198.8 y, polygone a la verticale a 218.3 y
+1 35,22 (5031.4941 -2035.6429 1370.6870) (5021.2598 -2024.6100 1148.9750) 0.4 1 0
+# CHECK Ground, sens unique, denivele +219.6 y sur 18.4 y a l horizontale -- start: polygone a hauteur comparable a 219.0 y, polygone a la verticale a 219.3 y
+1 35,22 (5046.4292 -2027.7180 1148.9750) (5038.8599 -2044.5400 1368.5800) 0.4 1 0
+# Ground, sens unique, denivele -12.4 y sur 24.7 y a l horizontale
+1 35,33 (-803.9035 -2030.2820 128.5378) (-819.3927 -2049.5049 116.1642) 0.4 1 0
+# Ground, sens unique, denivele -5.5 y sur 14.8 y a l horizontale
+1 35,33 (-829.7603 -2043.5350 114.8523) (-833.0682 -2029.0800 109.3025) 0.4 1 0
+# Ground, sens unique, denivele -11.6 y sur 29.4 y a l horizontale
+1 36,45 (-7124.0991 -2363.1340 -180.4255) (-7153.0601 -2368.1941 -191.9950) 0.4 1 0
+# CHECK Ground, sens unique, denivele +416.8 y sur 602.0 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 529.0 y | end: polygone a hauteur comparable a 53.1 y, polygone a la verticale a 68.6 y
+1 37,24 (3944.6699 -2808.6609 618.7474) (4316.0498 -3282.5100 1035.5300) 0.4 1 0
+# Ground, bidirectionnel, denivele +2.7 y sur 14.1 y a l horizontale
+1 37,31 (525.5829 -2967.2910 92.3507) (511.5210 -2966.2061 95.0259) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.5 y sur 9.6 y a l horizontale
+1 37,33 (-543.7850 -2967.2671 91.6668) (-540.3718 -2976.1880 93.2090) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +1.2 y sur 3.8 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 258.6 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 257.4 y
+1 38,23 (4677.4209 -3674.1311 696.4573) (4677.3389 -3677.9399 697.6342) 1.0 1 1
+# CHECK Ground, sens unique, denivele +257.5 y sur 25.6 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 255.8 y
+1 38,23 (4677.2832 -3683.5649 697.7062) (4651.7598 -3685.1899 955.1770) 1.0 1 0
+# CHECK Ground, sens unique, denivele -260.9 y sur 23.7 y a l horizontale -- end: aucun polygone a hauteur comparable, polygone a la verticale a 258.5 y
+1 38,23 (4663.8179 -3686.2639 957.4552) (4679.8999 -3668.8201 696.5690) 1.0 1 0
+# CHECK Ground, sens unique, denivele -417.5 y sur 600.2 y a l horizontale -- start: polygone a hauteur comparable a 41.8 y, polygone a la verticale a 65.1 y | end: aucun polygone a hauteur comparable
+1 38,23 (4322.0508 -3288.1421 1036.2209) (3948.6201 -2818.2200 618.7470) 1.0 1 0
+# Ground, bidirectionnel, denivele +0.0 y sur 4.5 y a l horizontale
+1 38,33 (-835.6752 -3728.5859 26.3011) (-839.4321 -3726.1030 26.3174) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.5 y sur 6.7 y a l horizontale
+1 39,33 (-852.7997 -3747.1890 23.1376) (-856.3857 -3752.8789 22.6862) 1.0 1 1
+# Ground, bidirectionnel, denivele -0.8 y sur 3.4 y a l horizontale
+1 39,33 (-859.3058 -3756.3989 20.2341) (-861.5267 -3758.9709 19.4305) 1.0 1 1
+# CHECK Ground, bidirectionnel, denivele -0.3 y sur 3.3 y a l horizontale -- start: polygone a hauteur comparable a 16.1 y, polygone a la verticale a 6.8 y | end: polygone a hauteur comparable a 16.1 y, polygone a la verticale a 7.0 y
+1 40,23 (4629.5142 -4733.5508 884.0629) (4628.4980 -4730.3828 883.8047) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +61.7 y sur 2.1 y a l horizontale -- start: polygone a hauteur comparable a 7.6 y, polygone a la verticale a 3.3 y | end: polygone a hauteur comparable a 8.0 y, polygone a la verticale a 3.1 y
+1 40,28 (1904.2939 -4383.3550 43.9894) (1903.6281 -4381.3711 105.6625) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +62.1 y sur 18.1 y a l horizontale -- end: polygone a hauteur comparable a 8.0 y, polygone a la verticale a 3.1 y
+1 40,28 (1900.0470 -4363.6060 43.5756) (1903.6281 -4381.3711 105.6625) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.7 y sur 5.9 y a l horizontale
+1 40,28 (1946.8970 -4472.6812 26.1319) (1941.1500 -4473.8208 25.4700) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +67.1 y sur 16.7 y a l horizontale -- start: polygone a hauteur comparable a 3.8 y, polygone a la verticale a 52.5 y | end: polygone a hauteur comparable a 37.4 y, polygone a la verticale a 130.7 y
+1 40,28 (1760.5610 -4404.4438 42.5075) (1751.2440 -4390.5879 109.6312) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.4 y sur 2.4 y a l horizontale
+1 40,28 (1845.7000 -4552.2798 24.5309) (1847.1121 -4554.2251 24.9795) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.6 y sur 2.8 y a l horizontale
+1 40,33 (-642.5621 -4321.2710 49.9441) (-640.2921 -4319.5928 50.5669) 0.4 1 1
+# Ground, bidirectionnel, denivele +2.8 y sur 11.1 y a l horizontale
+1 40,39 (-4064.6699 -4540.2251 9.2426) (-4072.7380 -4532.5688 12.0686) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.3 y sur 10.3 y a l horizontale
+1 41,29 (1428.3270 -4906.6001 11.4226) (1429.5540 -4916.8301 11.7167) 1.0 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 9.6 y a l horizontale
+1 41,32 (-183.4476 -5010.2241 21.2136) (-183.6136 -5000.6309 22.5297) 0.4 1 1
+
+# Map 43 - WailingCaverns: 5 HB links
+# Ground, sens unique, denivele -4.2 y sur 17.9 y a l horizontale
+43 32,32 (-291.2385 -6.9012 -57.1631) (-282.0262 8.4462 -61.3274) 0.4 1 0
+# Ground, sens unique, denivele -79.2 y sur 19.3 y a l horizontale
+43 31,32 (-58.4501 42.5965 -28.6725) (-39.1373 43.0771 -107.9176) 0.4 1 0
+# CHECK Ground, bidirectionnel, denivele +3.0 y sur 57.8 y a l horizontale -- end: polygone a hauteur comparable a 40.3 y, polygone a la verticale a 7.5 y
+43 32,32 (-306.7443 -29.7281 -59.4695) (-306.9652 -87.5721 -56.4468) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele -10.7 y sur 80.1 y a l horizontale -- start: polygone a hauteur comparable a 40.3 y, polygone a la verticale a 7.5 y | end: polygone a hauteur comparable a 35.6 y
+43 32,32 (-306.9652 -87.5721 -56.4468) (-238.4080 -129.0651 -67.1900) 0.4 1 1
+# CHECK Ground, bidirectionnel, denivele +1.7 y sur 70.6 y a l horizontale -- start: polygone a hauteur comparable a 35.6 y
+43 32,32 (-238.4080 -129.0651 -67.1900) (-176.6750 -94.7695 -65.4656) 0.4 1 1
+
+# Map 70 - Uldaman: 2 HB links
+# Ground, bidirectionnel, denivele +1.4 y sur 5.1 y a l horizontale
+70 31,32 (-155.4943 387.1382 -36.0698) (-160.4244 388.3477 -34.6254) 0.4 1 1
+# Ground, sens unique, denivele -4.7 y sur 5.2 y a l horizontale
+70 31,32 (-246.8345 271.1910 -45.7147) (-246.7462 265.9659 -50.3785) 0.4 1 0
+
+# Map 90 - GnomeragonInstance: 1 HB links
+# Ground, sens unique, denivele -44.3 y sur 23.5 y a l horizontale
+90 31,33 (-799.7102 314.6889 -272.5976) (-814.0269 333.3442 -316.8638) 0.4 1 0
+
+# Map 189 - MonasteryInstances: 1 HB links
+# Ground, bidirectionnel, denivele +0.3 y sur 4.1 y a l horizontale
+189 29,30 (964.6042 1386.5360 18.6778) (964.8148 1390.6080 18.9639) 0.4 1 1
+
+# Map 209 - TanarisInstance: 1 HB links
+# Ground, bidirectionnel, denivele +5.3 y sur 4.8 y a l horizontale
+209 29,28 (1680.3621 1201.5570 3.9515) (1683.8430 1204.8781 9.2708) 0.4 1 1
+
+# Map 329 - Stratholme: 1 HB links
+# Water, bidirectionnel, denivele -0.0 y sur 3.3 y a l horizontale
+329 38,25 (3588.2061 -3637.4890 138.4700) (3586.2830 -3634.8391 138.4601) 0.4 2 1
+
+# Map 429 - DireMaul: 6 HB links
+# Ground, bidirectionnel, denivele +1.3 y sur 2.2 y a l horizontale
+429 32,32 (-32.2613 -442.0283 -59.9500) (-32.6190 -444.2151 -58.6160) 1.0 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 3.0 y a l horizontale
+429 32,32 (-37.2771 -411.3893 -59.9500) (-37.7922 -408.4651 -58.6141) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.4 y sur 4.7 y a l horizontale
+429 30,32 (-37.8874 764.9777 -31.6905) (-38.8663 769.6018 -33.0618) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.5 y sur 8.5 y a l horizontale
+429 30,32 (-87.8829 816.9230 -31.4469) (-79.5307 815.4329 -32.9237) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.4 y sur 5.9 y a l horizontale
+429 30,32 (-43.9762 861.8861 -31.6347) (-42.9031 856.1279 -33.0618) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.6 y sur 7.1 y a l horizontale
+429 30,31 (10.7593 818.0784 -31.4509) (3.6992 817.0505 -33.0618) 1.0 1 1
+
+# Map 530 - Expansion01: 36 HB links
+# Ground, bidirectionnel, denivele -0.9 y sur 4.0 y a l horizontale
+530 16,31 (197.4030 8491.9580 27.4873) (200.1191 8494.8799 26.5619) 0.4 1 1
+# Ground, bidirectionnel, denivele -3.4 y sur 10.4 y a l horizontale
+530 16,31 (262.8907 8495.5732 26.5449) (255.1636 8502.5176 23.1165) 0.4 1 1
+# Ground, bidirectionnel, denivele -6.1 y sur 27.7 y a l horizontale
+530 18,35 (-2067.7720 7463.3418 -18.9918) (-2054.8799 7438.7891 -25.0629) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 3.7 y a l horizontale
+530 19,37 (-2789.8789 6462.3848 74.5870) (-2788.9080 6465.9331 75.8642) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.6 y sur 9.5 y a l horizontale
+530 19,37 (-2793.0740 6469.5698 77.8923) (-2797.0391 6460.9531 79.5278) 0.4 1 1
+# Ground, bidirectionnel, denivele +3.1 y sur 8.2 y a l horizontale
+530 19,37 (-2794.5610 6469.6011 85.5223) (-2795.7361 6461.5308 88.6475) 0.4 1 1
+# Ground, bidirectionnel, denivele +2.8 y sur 7.1 y a l horizontale
+530 19,37 (-3008.7290 6522.7329 108.0654) (-3012.8279 6516.9438 110.9082) 0.4 1 1
+# Ground, bidirectionnel, denivele +2.2 y sur 6.8 y a l horizontale
+530 19,37 (-3012.6960 6517.0420 110.9142) (-3005.9260 6516.7930 113.0771) 0.4 1 1
+# Ground, bidirectionnel, denivele +3.1 y sur 8.7 y a l horizontale
+530 19,37 (-3011.2639 6515.0322 119.1035) (-3003.9399 6519.6489 122.2354) 0.4 1 1
+# Ground, bidirectionnel, denivele +123.2 y sur 21.4 y a l horizontale
+530 20,31 (288.1024 5930.4731 26.6367) (286.9580 5951.8359 149.7994) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.6 y sur 4.9 y a l horizontale
+530 21,26 (2993.9700 5468.5889 143.5448) (2993.3369 5473.4971 145.1738) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.5 y sur 8.1 y a l horizontale
+530 21,38 (-3649.9861 5811.0781 0.0057) (-3653.3950 5818.4648 0.5027) 0.4 1 1
+# Ground, bidirectionnel, denivele -1.1 y sur 4.1 y a l horizontale
+530 23,28 (1694.3490 4585.5132 144.3278) (1692.9950 4589.4321 143.2237) 0.4 1 1
+# Ground, sens unique, denivele +49.4 y sur 5.1 y a l horizontale
+530 24,33 (-591.4554 4074.5139 93.8132) (-589.0000 4079.0000 143.2592) 0.4 1 0
+# Ground, sens unique, denivele -49.4 y sur 5.2 y a l horizontale
+530 24,33 (-591.4554 4074.5139 143.2631) (-594.0000 4079.0000 93.8247) 0.4 1 0
+# Ground, bidirectionnel, denivele +151.5 y sur 28.5 y a l horizontale
+530 26,24 (4216.7891 3122.3091 184.3423) (4200.2051 3099.1340 335.8201) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.8 y sur 13.5 y a l horizontale
+530 27,27 (2311.2610 2179.6560 91.2062) (2319.8049 2169.2581 90.4069) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.4 y sur 9.1 y a l horizontale
+530 27,27 (2294.5229 2238.3049 93.8339) (2295.0449 2229.2600 95.2330) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.8 y sur 12.9 y a l horizontale
+530 27,27 (2168.7271 2267.8479 75.3929) (2159.8000 2277.1050 76.2239) 0.4 1 1
+# Ground, bidirectionnel, denivele -1.1 y sur 6.2 y a l horizontale
+530 27,27 (2226.5730 2335.8921 95.7884) (2221.7310 2331.9470 94.6744) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.6 y sur 7.4 y a l horizontale
+530 27,27 (2239.3601 2323.5229 92.2642) (2234.3931 2318.0669 91.6441) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.8 y sur 3.0 y a l horizontale
+530 27,27 (2229.2881 2238.7271 129.5148) (2232.2170 2237.8889 131.2980) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.3 y sur 19.6 y a l horizontale
+530 27,27 (2223.9419 2141.0630 73.6286) (2210.3411 2126.9370 73.9585) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.5 y sur 7.7 y a l horizontale
+530 27,27 (2155.1221 2165.1531 69.9845) (2149.9299 2159.4561 70.4383) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.8 y sur 6.6 y a l horizontale
+530 27,27 (2135.2090 2236.3799 73.7238) (2130.2849 2231.9241 74.5022) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.9 y sur 9.7 y a l horizontale
+530 28,27 (2272.6621 2112.2771 72.2229) (2266.5281 2104.7610 71.2916) 0.4 1 1
+# Ground, bidirectionnel, denivele -2.1 y sur 6.3 y a l horizontale
+530 28,31 (151.4936 1717.6490 37.7313) (157.7509 1717.4530 35.5908) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.8 y sur 7.5 y a l horizontale
+530 28,31 (144.6751 1717.4750 38.5404) (137.1887 1717.5179 39.3784) 0.4 1 1
+# Ground, bidirectionnel, denivele -2.4 y sur 8.7 y a l horizontale
+530 28,32 (-82.5535 1880.0909 74.2174) (-75.3688 1875.2271 71.8597) 0.4 1 1
+# Ground, bidirectionnel, denivele -3.0 y sur 6.9 y a l horizontale
+530 28,32 (-418.9238 1845.0260 80.0361) (-419.3568 1838.1140 77.0710) 0.4 1 1
+# Ground, bidirectionnel, denivele -3.7 y sur 11.2 y a l horizontale
+530 28,33 (-546.6608 1782.0890 58.0984) (-536.6111 1777.2321 54.4103) 0.4 1 1
+# Ground, sens unique, denivele -4.4 y sur 10.5 y a l horizontale
+530 30,41 (-4998.7090 673.9081 23.5958) (-5002.3721 683.7299 19.1565) 0.4 1 0
+# Ground, sens unique, denivele -7.1 y sur 13.1 y a l horizontale
+530 30,41 (-5017.6099 618.5769 25.6083) (-5030.4458 615.7892 18.4785) 0.4 1 0
+# Ground, sens unique, denivele -11.1 y sur 20.3 y a l horizontale
+530 31,41 (-5156.4829 224.3214 -20.8501) (-5160.2578 244.2575 -31.9832) 0.4 1 0
+# Ground, bidirectionnel, denivele -0.3 y sur 6.9 y a l horizontale
+530 42,17 (7750.8452 -5612.4160 6.1288) (7745.7749 -5617.1050 5.8257) 0.4 1 1
+# Ground, bidirectionnel, denivele +30.8 y sur 12.0 y a l horizontale
+530 46,17 (7934.0332 -7639.0200 112.9551) (7928.8638 -7628.1821 143.7490) 0.4 1 1
+
+# Map 540 - HellfireMilitary: 5 HB links
+# Ground, sens unique, denivele +0.0 y sur 19.8 y a l horizontale
+540 31,31 (151.4298 266.1064 -13.2129) (131.6789 266.7236 -13.2097) 0.4 1 0
+# Ground, bidirectionnel, denivele -3.1 y sur 11.0 y a l horizontale
+540 31,31 (406.6785 57.6893 -4.7803) (395.7212 57.6837 -7.8808) 0.4 1 1
+# Ground, bidirectionnel, denivele -4.6 y sur 9.5 y a l horizontale
+540 31,31 (398.1751 81.6688 -3.3401) (391.0544 75.4198 -7.9497) 0.4 1 1
+# Ground, bidirectionnel, denivele -3.0 y sur 8.5 y a l horizontale
+540 31,31 (342.3482 57.8523 -4.9319) (350.8868 57.4999 -7.9341) 0.4 1 1
+# Ground, bidirectionnel, denivele -2.9 y sur 8.2 y a l horizontale
+540 31,31 (373.7605 24.7979 -5.0443) (373.5801 33.0426 -7.9497) 0.4 1 1
+
+# Map 546 - CoilfangMarsh: 1 HB links
+# Ground, bidirectionnel, denivele -3.4 y sur 13.2 y a l horizontale
+546 32,31 (331.8053 -476.4700 50.8595) (319.1656 -472.8383 47.5082) 0.4 1 1
+
+# Map 547 - CoilfangDraenei: 2 HB links
+# Ground, sens unique, denivele -8.1 y sur 83.6 y a l horizontale
+547 32,32 (-81.1851 -441.6491 -1.5920) (-85.8299 -358.1304 -9.7049) 1.0 1 0
+# Ground, bidirectionnel, denivele -3.5 y sur 12.6 y a l horizontale
+547 32,32 (-205.1776 -380.8958 7.2979) (-192.5903 -381.5349 3.7589) 1.0 1 1
+
+# Map 548 - CoilfangRaid: 2 HB links
+# Ground, bidirectionnel, denivele +892.3 y sur 37.4 y a l horizontale
+548 32,31 (45.5353 -27.0506 -70.5350) (23.5624 3.2540 821.7282) 0.4 1 1
+# Ground, bidirectionnel, denivele +60.2 y sur 15.7 y a l horizontale
+548 32,32 (-70.3258 -94.4093 -51.5522) (-66.4947 -109.6684 8.6279) 0.4 1 1
+
+# Map 553 - TempestKeepAtrium: 2 HB links
+# Ground, bidirectionnel, denivele +2.6 y sur 5.7 y a l horizontale
+553 30,31 (12.5333 586.6525 -17.7582) (12.1960 592.2961 -15.1318) 0.4 1 1
+# Ground, bidirectionnel, denivele +2.6 y sur 5.5 y a l horizontale
+553 30,32 (-2.8449 586.8373 -17.7449) (-2.9526 592.3355 -15.1183) 0.4 1 1
+
+# Map 560 - HillsbradPast: 3 HB links
+# Ground, bidirectionnel, denivele +2.0 y sur 6.7 y a l horizontale
+560 30,27 (2643.1709 668.3246 55.2110) (2649.3501 665.7484 57.1724) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.4 y sur 5.6 y a l horizontale
+560 30,27 (2648.1379 697.7469 56.1068) (2653.6531 698.7026 57.5463) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.1 y sur 6.0 y a l horizontale
+560 30,27 (2630.9980 696.5751 56.1589) (2625.0229 695.9698 57.2623) 0.4 1 1
+
+# Map 571 - Northrend: 11 HB links
+# Ground, bidirectionnel, denivele -132.9 y sur 1.7 y a l horizontale
+571 20,24 (3808.7549 6037.8291 -1.6101) (3807.1431 6038.5078 -134.4725) 0.4 1 1
+# Ground, bidirectionnel, denivele +104.5 y sur 16.9 y a l horizontale
+571 20,26 (2869.2800 6215.0088 104.2843) (2881.9690 6226.1460 208.7479) 1.0 1 1
+# Ground, bidirectionnel, denivele -55.6 y sur 10.8 y a l horizontale
+571 21,29 (1529.1689 5581.9331 -1.5245) (1524.2510 5591.5229 -57.1256) 0.4 1 1
+# Ground, bidirectionnel, denivele +12.9 y sur 1.6 y a l horizontale
+571 22,24 (4180.4370 5281.1592 26.6931) (4181.8818 5281.8521 39.6087) 0.4 1 1
+# Ground, bidirectionnel, denivele -0.9 y sur 15.9 y a l horizontale
+571 27,24 (4099.5200 2143.7051 160.0155) (4110.0249 2131.8081 159.0765) 1.0 1 1
+# Ground, bidirectionnel, denivele -1.1 y sur 4.2 y a l horizontale
+571 27,25 (3314.9031 2505.0879 -15.5456) (3318.9829 2505.8921 -16.6424) 0.4 1 1
+# Ground, bidirectionnel, denivele +0.1 y sur 26.1 y a l horizontale
+571 34,19 (6844.6768 -1322.9771 819.1983) (6824.4551 -1339.4850 819.3340) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 14.5 y a l horizontale
+571 34,19 (6859.6021 -1341.1240 833.2344) (6850.1372 -1330.0820 834.5660) 0.4 1 1
+# Ground, sens unique, denivele -71.6 y sur 42.2 y a l horizontale
+571 34,19 (6824.6729 -1541.5031 816.7255) (6788.9741 -1519.0060 745.0884) 0.4 1 0
+# Ground, sens unique, denivele +0.2 y sur 7.9 y a l horizontale
+571 34,19 (6788.9741 -1519.0060 745.0884) (6787.6699 -1526.7830 745.2548) 0.4 1 0
+# Ground, sens unique, denivele +0.6 y sur 14.9 y a l horizontale
+571 34,19 (6787.6699 -1526.7830 745.2548) (6778.5542 -1538.5870 745.8931) 0.4 1 0
+
+# Map 574 - Valgarde70: 1 HB links
+# Ground, sens unique, denivele -86.7 y sur 11.1 y a l horizontale
+574 32,31 (149.4184 -148.5897 94.2032) (153.6122 -158.8942 7.5323) 1.0 1 0
+
+# Map 601 - Azjol_Uppercity: 1 HB links
+# Ground, sens unique, denivele -358.0 y sur 5.0 y a l horizontale
+601 30,31 (529.6829 546.2493 645.3538) (533.4330 549.6307 287.3300) 1.0 1 0
+
+# Map 604 - GunDrak: 2 HB links
+# Ground, sens unique, denivele -16.9 y sur 48.5 y a l horizontale
+604 30,28 (1769.4680 798.0170 129.2168) (1738.7310 760.4803 112.3477) 1.0 1 0
+# Ground, bidirectionnel, denivele +6.0 y sur 10.9 y a l horizontale
+604 30,28 (1684.9189 654.3530 117.9367) (1675.4969 648.8465 123.9606) 1.0 1 1
+
+# Map 609 - DeathKnightStart: 4 HB links
+# Ground, bidirectionnel, denivele +2.0 y sur 9.3 y a l horizontale
+609 42,28 (1983.2360 -5815.4639 100.8786) (1989.5050 -5822.2988 102.8536) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.2 y sur 8.0 y a l horizontale
+609 42,29 (1492.2710 -5815.0742 131.2112) (1500.0730 -5813.2461 132.4493) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.1 y sur 3.5 y a l horizontale
+609 42,29 (1404.7780 -5819.8970 131.2112) (1402.3510 -5822.4160 132.2757) 0.4 1 1
+# Ground, bidirectionnel, denivele +1.3 y sur 8.2 y a l horizontale
+609 42,29 (1406.4060 -5819.0239 131.2108) (1400.7780 -5824.9780 132.5122) 0.4 1 1
