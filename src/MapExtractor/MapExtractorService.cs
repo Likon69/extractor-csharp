@@ -92,7 +92,8 @@ public sealed class MapExtractorService
 
         if (!result.Success)
         {
-            _logger.LogWarning("[Map] Failed to parse ADT ({TileX},{TileY}): {Path}", tileX, tileY, adtPath);
+            _logger.LogWarning("[Map] Failed to parse ADT ({TileX},{TileY}): {Path}. {Warnings}",
+                tileX, tileY, adtPath, string.Join("; ", result.Warnings));
             return false;
         }
 
