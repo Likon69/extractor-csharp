@@ -174,7 +174,9 @@ public sealed class MangosVmapExtractorService
             ct.ThrowIfCancellationRequested();
             adtIdx++;
             var perTile = new List<MangosModelSpawn>();
-            string adtPath = $"World\\Maps\\{mapName}\\{mapName}_{tileX}_{tileY}.adt";
+            // SkyFire 5.4.8 WDTFile::GetMap reads the split object ADT directly.
+            // It contains the MMDX/MWMO name blocks and MDDF/MODF placements.
+            string adtPath = $"World\\Maps\\{mapName}\\{mapName}_{tileX}_{tileY}_obj0.adt";
             var result = await _adtParser.ParseAsync(adtPath, mapId, tileX, tileY, ct);
             if (!result.Success || result.Tile == null)
             {
