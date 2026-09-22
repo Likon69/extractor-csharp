@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Buffers.Binary;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -63,6 +64,7 @@ public sealed class RoadExtractorService
 
         int successCount = 0, failCount = 0;
         int totalRoadChunks = 0, totalChunks = 0;
+        int totalMcnk = 0, totalMcly = 0, totalCompactMcnk = 0;
 
         foreach (var (tileX, tileY) in tiles)
         {
@@ -71,7 +73,7 @@ public sealed class RoadExtractorService
             progress?.Report(new TileProgressEvent(
                 (int)mapId, tileX, tileY, TileStatus.Processing, ExtractionPhase.Road));
 
-            var (success, roadChunks, chunks) = await ProcessTileAsync(mapId, mapName, tileX, tileY, ct);
+            var (success, roadChunks, chunks, diagnostics) = await ProcessTileAsync(mapId, mapName, tileX, tileY, ct);
 
             progress?.Report(new TileProgressEvent(
                 (int)mapId, tileX, tileY,
@@ -80,16 +82,20 @@ public sealed class RoadExtractorService
 
             if (success) successCount++; else failCount++;
             totalRoadChunks += roadChunks; totalChunks += chunks;
+            totalMcnk += diagnostics.McnkCount;
+            totalMcly += diagnostics.MclyCount;
+            totalCompactMcnk += diagnostics.CompactMcnkCount;
         }
 
         _logger.LogInformation("[Road] Extraction complete for {MapName}: {Success} OK, {Failed} failed. " +
-            "Road chunks: {RoadChunks}/{TotalChunks}",
-            mapName, successCount, failCount, totalRoadChunks, totalChunks);
+            "Road chunks: {RoadChunks}/{TotalChunks}; MCNK={Mcnk}, MCLY={Mcly}, compact-MCNK={CompactMcnk}",
+            mapName, successCount, failCount, totalRoadChunks, totalChunks,
+            totalMcnk, totalMcly, totalCompactMcnk);
 
         return successCount;
     }
 
-    private async Task<(bool ok, int roadChunkCount, int totalChunkCount)> ProcessTileAsync(uint mapId, string mapName, int tileX, int tileY, CancellationToken ct)
+    private async Task<(bool ok, int roadChunkCount, int totalChunkCount, RoadDiagnostics diagnostics)> ProcessTileAsync(uint mapId, string mapName, int tileX, int tileY, CancellationToken ct)
     {
         string fileName = $"{mapId:D3}{tileY:D2}{tileX:D2}.road";
         string filePath = Path.Combine(_outputDir, fileName);
@@ -97,7 +103,7 @@ public sealed class RoadExtractorService
         if (File.Exists(filePath))
         {
             _logger.LogDebug("[Road] Skipping ({TileX},{TileY}) — already exists", tileX, tileY);
-            return (true, 0, 256);
+            return (true, 0, 256, default);
         }
 
         // Cataclysm/MoP keeps texture layers (MTEX/MCLY/MCAL) in _tex0.
@@ -108,7 +114,7 @@ public sealed class RoadExtractorService
         {
             _logger.LogWarning("[Road] Failed to read ADT ({TileX},{TileY})", tileX, tileY);
             // In C++, if ADT fails to load, no .road file is created
-            return (false, 0, 256);
+            return (false, 0, 256, default);
         }
 
         // 4×4 sub-zones per chunk × 256 chunks = 4096 bits = 512 bytes per ADT.
@@ -117,7 +123,7 @@ public sealed class RoadExtractorService
         // this and applies NAV_ROAD per sub-triangle (each sub-triangle
         // inherits the bit of its parent 2×2 sub-square).
         byte[] roadMask = new byte[512];
-        bool hasRoad = ExtractRoadMask(fileData.Span, roadMask);
+        bool hasRoad = ExtractRoadMask(fileData.Span, roadMask, out RoadDiagnostics diagnostics);
 
         int roadBits = 0;
         for (int i = 0; i < roadMask.Length; i++) roadBits += CountBits(roadMask[i]);
@@ -130,18 +136,19 @@ public sealed class RoadExtractorService
         try
         {
             await File.WriteAllBytesAsync(filePath, roadMask, ct);
-            return (true, roadBits, 4096);
+            return (true, roadBits, 4096, diagnostics);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "[Road] Failed to write road file: ({TileX},{TileY})", tileX, tileY);
-            return (false, roadBits, 4096);
+            return (false, roadBits, 4096, diagnostics);
         }
     }
 
-    private static bool ExtractRoadMask(ReadOnlySpan<byte> data, byte[] roadMask)
+    private static bool ExtractRoadMask(ReadOnlySpan<byte> data, byte[] roadMask, out RoadDiagnostics diagnostics)
     {
         Array.Clear(roadMask, 0, roadMask.Length);
+        diagnostics = default;
 
         if (data.Length < 20)
             return false;
@@ -156,7 +163,7 @@ public sealed class RoadExtractorService
 
         while (pos + 8 <= fileSize)
         {
-            uint magic = BitConverter.ToUInt32(data.Slice((int)pos, 4));
+            uint magic = ReadChunkMagic(data, (int)pos);
             uint size = BitConverter.ToUInt32(data.Slice((int)pos + 4, 4));
 
             uint remaining = fileSize - pos - 8;
@@ -172,6 +179,7 @@ public sealed class RoadExtractorService
             if (magic == MagicBytes.Mcnk)
             {
                 mcnkOffsets.Add(pos);
+                diagnostics.McnkCount++;
             }
 
             pos += 8 + size;
@@ -213,20 +221,62 @@ public sealed class RoadExtractorService
             if (mcnkEnd > fileSize)
                 continue;
 
-            // ofsLayer at offset 0x1C in SMChunk header (mcnkOff + 8 + 0x1C)
-            uint ofsLayer = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x1C, 4));
-            if (ofsLayer == 0)
-                continue;
+            // In split MoP _tex0 files the MCNK payload is a sequence of
+            // texture sub-chunks (MCLY/MCAL/...), without the 128-byte terrain
+            // MCNK header. Root ADTs retain that header and its ofsLayer field.
+            // Support both layouts; the split layout is identified by MCLY at
+            // the start of the MCNK payload.
+            bool splitTexMcnk = mcnkOff + 16 <= mcnkEnd
+                && ReadChunkMagic(data, (int)mcnkOff + 8) == MagicBytes.Mcly;
+            if (splitTexMcnk)
+                diagnostics.CompactMcnkCount++;
 
-            uint mclyOff = mcnkOff + ofsLayer;
-            if (mclyOff + 8 > mcnkEnd)
-                continue;
+            uint mclyOff;
+            uint mclySize;
+            long mcalData;
+            long mcalEnd;
+            if (splitTexMcnk)
+            {
+                mclyOff = mcnkOff + 8;
+                mclySize = BitConverter.ToUInt32(data.Slice((int)mclyOff + 4, 4));
+                if (mclyOff + 8 + mclySize > mcnkEnd)
+                    continue;
 
-            uint mclyMagic = BitConverter.ToUInt32(data.Slice((int)mclyOff, 4));
-            uint mclySize = BitConverter.ToUInt32(data.Slice((int)mclyOff + 4, 4));
+                if (TryFindTex0SubChunk(data, (int)mclyOff + 8 + (int)mclySize, (int)mcnkEnd,
+                    MagicBytes.Mcal, out int mcalOffset, out uint mcalSize))
+                {
+                    mcalData = mcalOffset + 8;
+                    mcalEnd = mcalData + mcalSize;
+                }
+                else
+                {
+                    mcalData = -1;
+                    mcalEnd = -1;
+                }
+            }
+            else
+            {
+                // ofsLayer at offset 0x1C in the root MCNK header.
+                uint ofsLayer = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x1C, 4));
+                if (ofsLayer == 0)
+                    continue;
 
-            if (mclyMagic != MagicBytes.Mcly)
+                mclyOff = mcnkOff + ofsLayer;
+                if (mclyOff + 8 > mcnkEnd
+                    || ReadChunkMagic(data, (int)mclyOff) != MagicBytes.Mcly)
+                    continue;
+
+                mclySize = BitConverter.ToUInt32(data.Slice((int)mclyOff + 4, 4));
+                uint mcnkOfsAlpha = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x24, 4));
+                uint mcnkSizeAlpha = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x28, 4));
+                mcalData = (long)mcnkOff + mcnkOfsAlpha + 8;
+                mcalEnd = mcalData + (mcnkSizeAlpha >= 8 ? mcnkSizeAlpha - 8 : 0);
+                if (mcalEnd > data.Length) mcalEnd = data.Length;
+            }
+
+            if (mclySize == 0)
                 continue;
+            diagnostics.MclyCount++;
 
             int numLayers = (int)(mclySize / 16); // MCLYEntry size is 16
             if (numLayers <= 0)
@@ -258,17 +308,14 @@ public sealed class RoadExtractorService
             const int ALPHA_THRESHOLD = 128; // 0-255; above this = layer is "visible" at that sub-zone
 
             // MCAL: one 64x64 alpha map per non-base layer, reduced here to the 4x4 sub-zones.
-            uint mcnkOfsAlpha  = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x24, 4));
-            uint mcnkSizeAlpha = BitConverter.ToUInt32(data.Slice((int)mcnkOff + 8 + 0x28, 4));
-            long mcalData = (long)mcnkOff + mcnkOfsAlpha + 8;
-            long mcalEnd  = mcalData + (mcnkSizeAlpha >= 8 ? mcnkSizeAlpha - 8 : 0);
-            if (mcalEnd > data.Length) mcalEnd = data.Length;
-
             byte[][] layerSubZoneAlpha = new byte[numLayers][];
             for (int l = 0; l < numLayers; ++l)
             {
                 if (l == 0 || (layerFlags[l] & FLAG_USE_ALPHA) == 0)
                     continue; // base layer, or no alpha map: opaque everywhere
+
+                if (mcalData < 0)
+                    continue;
 
                 long start = mcalData + layerOfsAlpha[l];
                 if (start < 0 || start >= mcalEnd)
@@ -342,6 +389,43 @@ public sealed class RoadExtractorService
 
         return anyRoad;
     }
+
+    private struct RoadDiagnostics
+    {
+        public int McnkCount;
+        public int MclyCount;
+        public int CompactMcnkCount;
+    }
+
+    private static bool TryFindTex0SubChunk(
+        ReadOnlySpan<byte> data, int position, int end, uint expectedMagic,
+        out int chunkOffset, out uint chunkSize)
+    {
+        chunkOffset = 0;
+        chunkSize = 0;
+        while (position + 8 <= end)
+        {
+            uint magic = ReadChunkMagic(data, position);
+            uint size = BitConverter.ToUInt32(data.Slice(position + 4, 4));
+            if (size > end - position - 8)
+                return false;
+            if (magic == expectedMagic)
+            {
+                chunkOffset = position;
+                chunkSize = size;
+                return true;
+            }
+            position += checked((int)size + 8);
+        }
+        return false;
+    }
+
+    // ADT chunks on disk use the byte order handled by AdtParser's
+    // ReverseChunkMagic. Road must use the same normalization before comparing
+    // against MagicBytes; direct BitConverter reads made every _tex0 chunk
+    // invisible (MCNK=0, MCLY=0 in the diagnostic log).
+    private static uint ReadChunkMagic(ReadOnlySpan<byte> data, int offset) =>
+        BinaryPrimitives.ReverseEndianness(BitConverter.ToUInt32(data.Slice(offset, 4)));
 
     /// <summary>
     /// Decodes one MCAL alpha map into a 64x64 byte grid: RLE-compressed, 4096 raw
