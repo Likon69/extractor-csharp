@@ -568,7 +568,7 @@
 # Ground, sens unique, denivele -0.4 y sur 1.5 y a l horizontale
 0 28,53 (-11208.0898 1681.2480 23.7132) (-11208.4004 1682.7610 23.3320) 0.4 1 0
 # CHECK Ground, bidirectionnel, denivele -100.5 y sur 22.0 y a l horizontale -- end: polygone a hauteur comparable a 117.7 y, polygone a la verticale a 31.2 y
-0 30,41 (-5178.3018 661.1384 388.3059) (-5176.3638 683.0677 287.7939) 0.4 1 1
+0 30,41 (-5178.3018 661.1384 388.3059) (-5176.3638 683.0677 287.7939) 0.4 6 1  // HB MetaData: elevator, GameObject 205079
 # Ground, sens unique, denivele -1.0 y sur 2.7 y a l horizontale
 0 30,48 (-8762.7354 847.3339 86.5765) (-8760.5684 848.8965 85.5755) 0.4 1 0
 # Ground, sens unique, denivele -119.0 y sur 7.9 y a l horizontale
@@ -578,9 +578,9 @@
 # Ground, bidirectionnel, denivele +1.2 y sur 8.9 y a l horizontale
 0 30,50 (-10129.7695 1055.3590 36.2666) (-10122.7002 1050.0220 37.4829) 0.4 1 1
 # Ground, bidirectionnel, denivele -96.7 y sur 26.2 y a l horizontale
-0 31,29 (1596.0909 279.5522 55.2415) (1596.1960 305.7075 -41.4240) 1.0 1 1
+0 31,29 (1596.0909 279.5522 55.2415) (1596.1960 305.7075 -41.4240) 1.0 6 1  // HB MetaData: elevator, GameObject 20649
 # Ground, bidirectionnel, denivele -96.7 y sur 26.2 y a l horizontale
-0 31,29 (1595.5110 200.8618 55.2409) (1595.2080 174.6421 -41.4231) 1.0 1 1
+0 31,29 (1595.5110 200.8618 55.2409) (1595.2080 174.6421 -41.4231) 1.0 6 1  // HB MetaData: elevator, GameObject 20652
 # Ground, bidirectionnel, denivele -1.4 y sur 2.7 y a l horizontale
 0 31,51 (-10278.7100 387.4933 17.6875) (-10281.2998 388.2126 16.3249) 0.4 1 1
 # Ground, bidirectionnel, denivele -0.0 y sur 8.6 y a l horizontale
@@ -716,9 +716,9 @@
 # CHECK Ground, bidirectionnel, denivele -56.1 y sur 36.4 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 100.1 y | end: aucun polygone a hauteur comparable, polygone a la verticale a 44.1 y
 1 33,50 (-9686.4043 -811.4672 98.1808) (-9681.6270 -775.3744 42.1281) 0.4 1 1
 # Ground, sens unique, denivele +64.9 y sur 56.8 y a l horizontale
-1 34,33 (-560.8333 -1407.7150 92.7738) (-617.4190 -1412.0800 157.6503) 0.4 1 0
+1 34,33 (-560.8333 -1407.7150 92.7738) (-617.4190 -1412.0800 157.6503) 0.4 13 0  // HB MetaData: interact object, GameObject 201708
 # Ground, sens unique, denivele -64.7 y sur 56.8 y a l horizontale
-1 34,33 (-614.8143 -1415.9620 157.5655) (-559.6240 -1402.6200 92.9017) 0.4 1 0
+1 34,33 (-614.8143 -1415.9620 157.5655) (-559.6240 -1402.6200 92.9017) 0.4 13 0  // HB MetaData: interact object, GameObject 201707
 # CHECK Ground, sens unique, denivele -6.7 y sur 11.9 y a l horizontale -- start: aucun polygone a hauteur comparable, polygone a la verticale a 6.1 y
 1 34,53 (-11449.8701 -1165.3250 4.0678) (-11449.1904 -1177.1810 -2.6423) 0.4 1 0
 # CHECK Ground, bidirectionnel, denivele +1.2 y sur 6.4 y a l horizontale -- end: polygone a hauteur comparable a 5.3 y, polygone a la verticale a 3.3 y
@@ -920,9 +920,9 @@
 
 # Map 548 - CoilfangRaid: 2 HB links
 # Ground, bidirectionnel, denivele +892.3 y sur 37.4 y a l horizontale
-548 32,31 (45.5353 -27.0506 -70.5350) (23.5624 3.2540 821.7282) 0.4 1 1
+548 32,31 (45.5353 -27.0506 -70.5350) (23.5624 3.2540 821.7282) 0.4 6 1  // HB MetaData: elevator, GameObject 183407 - CHECK, 892 y de denivele
 # Ground, bidirectionnel, denivele +60.2 y sur 15.7 y a l horizontale
-548 32,32 (-70.3258 -94.4093 -51.5522) (-66.4947 -109.6684 8.6279) 0.4 1 1
+548 32,32 (-70.3258 -94.4093 -51.5522) (-66.4947 -109.6684 8.6279) 0.4 6 1  // HB MetaData: elevator, GameObject 183490
 
 # Map 553 - TempestKeepAtrium: 2 HB links
 # Ground, bidirectionnel, denivele +2.6 y sur 5.7 y a l horizontale
@@ -942,7 +942,7 @@
 # Ground, bidirectionnel, denivele -132.9 y sur 1.7 y a l horizontale
 571 20,24 (3808.7549 6037.8291 -1.6101) (3807.1431 6038.5078 -134.4725) 0.4 1 1
 # Ground, bidirectionnel, denivele +104.5 y sur 16.9 y a l horizontale
-571 20,26 (2869.2800 6215.0088 104.2843) (2881.9690 6226.1460 208.7479) 1.0 1 1
+571 20,26 (2869.2800 6215.0088 104.2843) (2881.9690 6226.1460 208.7479) 1.0 6 1  // HB MetaData: elevator, GameObject 188521
 # Ground, bidirectionnel, denivele -55.6 y sur 10.8 y a l horizontale
 571 21,29 (1529.1689 5581.9331 -1.5245) (1524.2510 5591.5229 -57.1256) 0.4 1 1
 # Ground, bidirectionnel, denivele +12.9 y sur 1.6 y a l horizontale
@@ -1073,7 +1073,7 @@
 
 # Map 669 - BlackwingDescent: 1 HB links
 # Ground, bidirectionnel, denivele -113.5 y sur 27.2 y a l horizontale
-669 32,32 (-253.0579 -224.2609 190.0973) (-225.8139 -224.3478 76.6464) 1.0 1 1
+669 32,32 (-253.0579 -224.2609 190.0973) (-225.8139 -224.3478 76.6464) 1.0 6 1  // HB MetaData: elevator, GameObject 203716
 
 # Map 670 - GrimBatolDungeon: 1 HB links
 # Ground, sens unique, denivele -2.4 y sur 2.3 y a l horizontale
