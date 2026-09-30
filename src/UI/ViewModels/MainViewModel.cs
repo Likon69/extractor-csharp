@@ -521,6 +521,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             // Load area flags for correct Recast area types
             AdtFile.LoadAreaTable(_archives);
             AdtFile.LoadLiquidTypeTable(_archives);
+            AdtFile.LoadLiquidObjectTable(_archives);
 
             AddLog($"Starting extraction: {maps.Count} maps, {enabledPhases.Count} phases, {ThreadCount} threads");
             int? onlyTileX = SingleTileEnabled ? SingleTileX : null;

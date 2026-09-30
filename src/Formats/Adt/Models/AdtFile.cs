@@ -14,6 +14,7 @@ public sealed class AdtFile
 {
     private static readonly ConcurrentDictionary<ushort, (uint Flags, uint Team)> AreaTableLookup = new();
     private static readonly ConcurrentDictionary<ushort, byte> LiquidTypeLookup = new();
+    private static readonly ConcurrentDictionary<ushort, ushort> LiquidObjectLookup = new();
 
     public static void LoadAreaTable(IArchiveReader archive)
     {
@@ -69,6 +70,30 @@ public sealed class AdtFile
             LiquidTypeLookup[(ushort)id] = flag;
         }
     }
+
+    public static void LoadLiquidObjectTable(IArchiveReader archive)
+    {
+        if (!archive.TryReadFile("DBFilesClient\\LiquidObject.dbc", out var data)) return;
+        var reader = new SpanReader(data.Span);
+        if (reader.ReadUInt32() != MagicBytes.DbcMagic) return;
+        uint recordCount = reader.ReadUInt32();
+        reader.Skip(4);
+        uint rowSize = reader.ReadUInt32();
+        reader.Skip(4);
+        for (uint i = 0; i < recordCount; i++)
+        {
+            int recordPos = reader.Position;
+            uint id = reader.ReadUInt32();
+            reader.Skip(8);
+            uint liquidTypeId = reader.ReadUInt32();
+            reader.Seek(recordPos + (int)rowSize);
+            if (id <= ushort.MaxValue && liquidTypeId <= ushort.MaxValue)
+                LiquidObjectLookup[(ushort)id] = (ushort)liquidTypeId;
+        }
+    }
+
+    public static bool TryResolveLiquidObject(ushort liquidObjectId, out ushort liquidTypeId)
+        => LiquidObjectLookup.TryGetValue(liquidObjectId, out liquidTypeId);
 
     public static byte AreaIdToAreaType(ushort areaId)
     {

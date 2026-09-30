@@ -56,6 +56,7 @@ public static class Program
         // LIQUID type flags fall back to wrong values.
         MaNGOS.Extractor.Formats.Adt.Models.AdtFile.LoadAreaTable(archives);
         MaNGOS.Extractor.Formats.Adt.Models.AdtFile.LoadLiquidTypeTable(archives);
+        MaNGOS.Extractor.Formats.Adt.Models.AdtFile.LoadLiquidObjectTable(archives);
 
         var progress = new ConsoleProgress();
         var ct = CancellationToken.None;

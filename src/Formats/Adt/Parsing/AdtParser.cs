@@ -350,6 +350,13 @@ public sealed class AdtParser
         // CRITICAL: offsData2a (show mask) comes FIRST, offsData2b (height map) comes SECOND.
         ushort liquidType  = reader.ReadUInt16();
         ushort vertexFormat = reader.ReadUInt16();
+
+        if (vertexFormat >= 42 && AdtFile.TryResolveLiquidObject(vertexFormat, out ushort objectLiquidType))
+        {
+            liquidType = objectLiquidType;
+            vertexFormat = 0;
+        }
+
         float  minHeight   = reader.ReadFloat();
         float  maxHeight   = reader.ReadFloat();
         byte   offsetX     = reader.ReadByte();
