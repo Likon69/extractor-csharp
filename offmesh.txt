@@ -58,11 +58,10 @@
 530 21,35 (-2000.07 5678.34 116.88) (-2021.46 5482.74 53.73) 3.0 6 1
 
 # Map 530 - Outland: Zangarmarsh mushroom elevator (Sporeggar)
-# GO 183177 Doodad_mushroombase_elevator01 base at Z=26.14, top at Z≈149.8 (HB-confirmed)
-# FIXED tile: was 31,21 — correct tile is 20,31
-# FIXED Z: was (-4→26) sub-ground segment — correct range is base→top (26→149.8)
-530 20,31 (285.75 5918.21 26.14) (285.75 5918.21 149.80) 3.0 6 1
-530 20,31 (285.75 5918.21 149.80) (285.75 5918.21 26.14) 3.0 6 1
+# GO 183177 Doodad_mushroombase_elevator01 base at Z=26.14, top at Z≈149.8
+# The hand-written pair at (285.75 5918.21), radius 3.0 areaType 6, is gone:
+# HB has a single link in Expansion01_20_31.msh and it is the one further down
+# in this file, (288.1024 5930.4731 26.6367) -> (286.9580 5951.8359 149.7994).
 
 # Map 530 - Outland: Netherstorm Draenei elevator
 # GO 184330 base at Z=183.82, top at Z≈335.8 (HB-confirmed)
