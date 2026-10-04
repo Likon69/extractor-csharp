@@ -785,26 +785,25 @@ public sealed class MmapExtractorService
                 bool isCenterChunk = adjX == centerX && adjY == centerY;
                 int chunkMaskByteBase = chunkIdx * 2;
                 byte baseAreaType = chunkAreaType;
-                // MCNK.holes: WoW terrain holes are a 4×4 bitmask per chunk
-                // (16 bits → uint16 / lower 16 of uint32). Each bit covers a
-                // 2×2 zone of the chunk's 8×8 sub-triangles. The C++ map
-                // extractor writes the bitmask into map_fileheader.holes[i][j]
-                // and the C++ mmap extractor reads it back to OMIT those
-                // sub-triangles from the heightfield (otherwise the navmesh
-                // sees solid terrain at cave entrances and never links to the
-                // WMO interior). Mirrors MapBuilder.cpp:280-290 "if (holes
-                // & mask) continue;". adt.GetChunkHoles() returns the raw
-                // MCNK.holes bitmask for this chunk.
-                uint chunkHoles = adt.GetChunkHoles(chunkIdx); // ushort promoted to uint for the bit test below
+                // MCNK holes: the sub-triangles they cover are OMITTED from the
+                // heightfield, otherwise the navmesh sees solid terrain at cave
+                // entrances and never links to the WMO interior. Mirrors
+                // MapBuilder.cpp:280-290 "if (holes & mask) continue;".
+                // GetChunkHoles() hands back the mask already normalized to one
+                // bit per 8×8 sub-triangle: Cataclysm moved it to a 64-bit field
+                // and left the old 4×4 one at zero, so reading the legacy field
+                // punched no hole at all on a 5.x client and every cave mouth
+                // stayed sealed.
+                ulong chunkHoles = adt.GetChunkHoles(chunkIdx);
                 for (int z = 0; z < 8; z++)
                 {
                     for (int x = 0; x < 8; x++)
                     {
-                        // MCNK.holes layout: 4×4 grid, each bit = a 2×2
-                        // zone of sub-triangles at index (z/2, x/2). Bit
-                        // set → that zone is a hole, skip all 4 sub-tris.
-                        int holeBit = (z / 2) * 4 + (x / 2);
-                        if (chunkHoles != 0 && (chunkHoles & (1u << holeBit)) != 0)
+                        // Normalized layout: 8×8 grid, one bit per
+                        // sub-triangle at index (z, x). Bit set → that
+                        // sub-triangle is a hole.
+                        int holeBit = z * 8 + x;
+                        if (chunkHoles != 0 && (chunkHoles & (1UL << holeBit)) != 0)
                             continue; // cave entrance / pit: no terrain tris here
 
                         // Road mask: same 4×4 layout as holes. Bit set at
@@ -862,8 +861,11 @@ public sealed class MmapExtractorService
                         }
                         if (isCenterChunk && centerRoadMask != null && areaType == 1 && !liquidHere)
                         {
-                            int roadByte = chunkMaskByteBase + (holeBit >> 3);
-                            int roadBit  = holeBit & 7;
+                            // The road mask keeps its own 4x4 layout (16 bits,
+                            // 2 bytes per chunk) — only the hole test went 8x8.
+                            int roadZone = (z / 2) * 4 + (x / 2);
+                            int roadByte = chunkMaskByteBase + (roadZone >> 3);
+                            int roadBit  = roadZone & 7;
                             if ((centerRoadMask[roadByte] & (1 << roadBit)) != 0)
                                 areaType = 4; // NAV_ROAD
                         }

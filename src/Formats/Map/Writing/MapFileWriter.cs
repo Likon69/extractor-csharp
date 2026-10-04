@@ -572,9 +572,19 @@ public sealed class MapFileWriter
         // P0 FIX: populate the per-chunk holes bitmask from the ADT's MCNK.holes
         // (was previously always 0). The C++ map-extractor writes
         // <c>map_fileheader.holes[i][j] = cell->holes</c> directly.
+        // map_fileheader.holes is uint16 on the server side, so the 8×8 mask is
+        // folded back to the 4×4 one the C++ map-extractor writes: a 2×2 block
+        // counts as a hole as soon as any of its four sub-triangles is one.
         var holes = new ushort[256];
         for (int i = 0; i < 256; i++)
-            holes[i] = adt.GetChunkHoles(i);
+        {
+            ulong hi = adt.GetChunkHoles(i);
+            ushort lo = 0;
+            for (int bit = 0; bit < 64; bit++)
+                if ((hi & (1UL << bit)) != 0)
+                    lo |= (ushort)(1 << ((bit / 8 / 2) * 4 + (bit % 8 / 2)));
+            holes[i] = lo;
+        }
         tile.HolesMap = holes;
 
         // BUG-005: populate per-chunk liquid data from MH2O

@@ -89,7 +89,7 @@ public sealed class AdtParser
             mapId, tileX, tileY, path, default, Array.Empty<AdtMcin>(), null,
             Array.Empty<string>(), wmos, models, mddf, modf,
             new float[256 * AdtMcvt.TotalVertices], new ushort[256], new LiquidData[256], new LiquidData[256],
-            new uint[256], new ushort[256], new float[256], new bool[256], new bool[256]);
+            new uint[256], new ulong[256], new float[256], new bool[256], new bool[256]);
         return new AdtParseResult(tile, warnings);
     }
 
@@ -256,7 +256,7 @@ public sealed class AdtParser
         ushort[] areaIds = new ushort[256];
         LiquidData[] liquids = new LiquidData[256];
         LiquidData[] mclqs = new LiquidData[256]; // MCLQ fallback (C++ System.cpp lignes 827-893)
-        ushort[] chunkHoles = new ushort[256]; // P0 FIX: MCNK.holes per chunk (mirrors C++ map_fileheader.holes[16][16])
+        ulong[] chunkHoles = new ulong[256]; // MCNK holes per chunk, normalized to the 8x8 bit layout
         // BUG-009: per-chunk Ypos and HasMcvt (OfsHeight > 0). Needed by MapFileWriter
         // to reconstruct the global V8/V9 grids exactly like C++ System.cpp (init = ypos,
         // then += MCVT only when HasMcvt). A chunk absent from the ADT leaves these at
@@ -661,7 +661,7 @@ public sealed class AdtParser
     // is applied only when OfsHeight > 0 (System.cpp:643-687). Without this, a chunk
     // missing from the ADT cannot be distinguished from a flat chunk, and the global
     // V8/V9 stale-data behavior (System.cpp:516-517, never reset) cannot be reproduced.
-    private (float[] Heights, ushort AreaId, LiquidData Liquid, ushort Holes, LiquidData Mclq, float Ypos, bool HasMcvt) ParseMcnk(
+    private (float[] Heights, ushort AreaId, LiquidData Liquid, ulong Holes, LiquidData Mclq, float Ypos, bool HasMcvt) ParseMcnk(
         SpanReader reader, int startOffset, int chunkSize, LiquidData? waterData, List<string> warnings)
     {
         reader.Seek(startOffset);
@@ -737,7 +737,7 @@ public sealed class AdtParser
         }
 
         var mclq = ParseMclq(reader, startOffset, in header) ?? LiquidData.Empty;
-        return (heights, (ushort)header.AreaId, waterData ?? mclq, (ushort)(header.Holes & 0xFFFFu), mclq, header.Ypos, hasMcvt);
+        return (heights, (ushort)header.AreaId, waterData ?? mclq, header.HolesHighRes, mclq, header.Ypos, hasMcvt);
     }
 
     private static bool TryFindMcnkSubChunk(

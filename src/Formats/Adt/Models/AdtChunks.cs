@@ -69,6 +69,36 @@ public struct AdtMcnk
 
     public bool HasHighResHoles => (Flags & FlagHighResHoles) != 0;
     public uint HolesMask => Holes & 0xFFFF;
+
+    /// <summary>
+    /// Hole mask as 64 bits, one per 8×8 sub-cell, whatever the client version.
+    /// Cataclysm moved the mask into the two uint32 at 0x14/0x18 — the former
+    /// MCVT/MCNR offsets, which is why MCVT is now located by scanning — and
+    /// announces it with FlagHighResHoles. The legacy field at 0x3C is then left
+    /// at zero, so reading it alone punches no hole at all on a 5.x client and
+    /// the terrain stays solid over every cave mouth. Before Cataclysm the 4×4
+    /// mask is expanded here, one bit per 2×2 block, so callers only deal with
+    /// the 8×8 layout.
+    /// </summary>
+    public ulong HolesHighRes
+    {
+        get
+        {
+            if (HasHighResHoles)
+                return OfsHeight | ((ulong)OfsNormal << 32);
+
+            ulong mask = 0;
+            for (int b = 0; b < 16; b++)
+            {
+                if ((Holes & (1u << b)) == 0) continue;
+                int bz = (b / 4) * 2, bx = (b % 4) * 2;
+                for (int dz = 0; dz < 2; dz++)
+                    for (int dx = 0; dx < 2; dx++)
+                        mask |= 1UL << ((bz + dz) * 8 + (bx + dx));
+            }
+            return mask;
+        }
+    }
 }
 
 public struct AdtMcvt
