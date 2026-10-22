@@ -32,3 +32,9 @@ nul
 build/
 output_test/
 offmesh.txt.before_kalimdor3024
+
+# Local backups and scratch, the history already holds these states
+offmesh.txt.before_*
+gameobject_spawns.*.bin
+gameobject_spawns.bin.wotlk
+__pycache__/
